@@ -1,6 +1,7 @@
-name,score
-disk,92
-memory,41
-network,78
-backup,65
-cpu,88
+
+book_id,title,author,status,due_date
+B001,Python Basics,John Smith,borrowed,2026-11-20
+B002,Data Science Guide,Jane Brown,available,
+B003,Learning Git,David Lee,borrowed,2026-12-10
+B004,Open Source Handbook,Mary Kim,borrowed,2026-11-25
+B005,Computer Networks,Alex Park,available,

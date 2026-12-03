@@ -1,13 +1,12 @@
+
 # Execution Results / Manual Test Table
 
-Required deliverable. It answers one question for the grader: **does it run, and
-how do you know?** Fill in one row per case you actually ran, including the ones
-that failed before you fixed them.
+This document records the manual and automated tests performed for the Library Book Return Tracker.
 
 ## How to run
 
 ```bash
-python -m src.main --input <your input file> --config config.yaml
+python -m src.main
 python -m pytest
 ```
 
@@ -15,22 +14,17 @@ python -m pytest
 
 | # | Case | Command / input | Expected | What actually happened | Pass? |
 |---|---|---|---|---|---|
-| 1 | Normal input | `python -m src.main` | Table with the records above the threshold | | ☐ |
-| 2 | Empty input file | `--input data/empty.csv` | Clear message, no crash | | ☐ |
-| 3 | Missing input file | `--input data/nope.csv` | Clear message naming the file | | ☐ |
-| 4 | Threshold keeps nothing | `min_score: 999` in config | Empty table, count 0, no crash | | ☐ |
-| 5 | Excel output | `--excel output/results.xlsx` | File exists and opens in Excel | | ☐ |
-| 6 | \<your own case\> | | | | ☐ |
+| 1 | Normal library input | `python -m src.main` | Read 5 books and display borrowed books | Read 5 books and displayed 3 borrowed books | Yes |
+| 2 | Overdue book detection | `python -m src.main` | Identify books with past due dates | Identified Python Basics and Open Source Handbook as overdue | Yes |
+| 3 | Available books filtering | `python -m src.main` | Exclude available books from the borrowed-books table | Only 3 borrowed books were displayed | Yes |
+| 4 | Excel report generation | `python -m src.main` | Create `library_report.xlsx` | Successfully saved `library_report.xlsx` | Yes |
+| 5 | Automated tests | `python -m pytest` | All project tests pass | 4 tests passed in 0.02 seconds | Yes |
 
 ## Automated tests
 
-```
-paste the last lines of your `python -m pytest` run here, e.g.
-3 passed in 0.03s
-```
+Run `python -m pytest` and record the actual result here.
 
 ## Known limitations
 
-Being honest here scores better than pretending. One line each.
-
-- \<e.g. only reads UTF-8 CSV files\>
+- The program currently uses the sample library CSV file for demonstration.
+- The input CSV must contain `book_id`, `title`, `author`, `status`, and `due_date` columns.

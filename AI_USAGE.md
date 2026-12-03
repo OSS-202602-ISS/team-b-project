@@ -1,16 +1,13 @@
-
 # AI Usage Log
 
-Required if your team used AI. Our team used AI for understanding errors, improving code, and preparing project documentation.
+AI tools were used to help understand errors, improve code, and prepare project documentation. All suggestions were reviewed and tested by the team.
 
-Using AI is allowed and encouraged. However, hiding AI use or submitting output that you cannot explain is not allowed.
+| Date | Who | Tool | What you asked for | What you did with the answer |
+|---|---|---|---|---|
+| 2026-11-26 | @monkeypradip23 | ChatGPT | Asked for help understanding Python errors and implementing the book processing functions. | Reviewed the explanations, updated the code, and tested the program. |
+| 2026-12-03 | @monkeypradip23 | ChatGPT | Asked for help checking the final README, requirements, third-party licenses, tests, and submission documentation. | Reviewed the suggestions, updated project files, and ran the program and automated tests. |
 
-Add one row for each meaningful AI use. Keep the information honest and short.
-
-| **Date** | **Who** | **Tool** | **What you asked for** | **What you did with the answer** |
-| ---------- | ------- | -------------------------------- | -------------------------------- | -------------------------------- |
-| 2026-11-26 | @monkeypradip23 | ChatGPT | Help understanding Python errors and implementing the book processing functions | Reviewed the explanations, updated the project code, and used Python commands to check the program |
-| 2026-12-03 | @monkeypradip23 | ChatGPT | Help improving README, LICENSE, requirements.txt, and THIRD_PARTY.md | Reviewed and edited the project documentation and dependency list |
+**Note:** Other team members should add their own entries if they used AI tools.
 
 ## The rule you are graded on
 
@@ -24,7 +21,7 @@ If the answer to any of these is "the AI wrote it", that code is not finished ye
 
 ## Good prompts to reuse
 
-- "Explain this error message line by line: [paste error]"
-- "I want to achieve this goal. Here is my code: [paste code]. What is the smallest change that gets me there, and what does that change do?"
-- "Review this function for edge cases I have not handled. Do not rewrite it."
-- "Explain this code so that every team member can understand it."
+- "Explain this error message line by line."
+- "Explain what this function does."
+- "Review this function for edge cases I have not handled."
+

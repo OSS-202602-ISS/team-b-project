@@ -12,7 +12,7 @@ The Library Book Return Tracker helps librarians manage library books by identif
 
 | Stage | Our project |
 |---|---|
-| Input | `data/books.csv` containing book_id, title, author, status and due_date |
+| Input | `data/sample_input.csv` containing book_id, title, author, status and due_date |
 | Process | Finds borrowed books and identifies books whose due dates have passed |
 | Output | A formatted terminal table and an Excel report named `library_report.xlsx` |
 
@@ -24,10 +24,13 @@ The Library Book Return Tracker helps librarians manage library books by identif
 - pandas
 - rich
 - openpyxl
+- PyYAML
+- loguru
+- python-dotenv
 
 ### Installation (Windows)
 
-Open Command Prompt in the project folder:
+Open PowerShell in the project folder:
 
 ```bash
 python -m venv .venv
@@ -44,25 +47,26 @@ python -m src.main
 To specify input and output files:
 
 ```bash
-python -m src.main --input data/books.csv --config config.yaml --excel library_report.xlsx
+python -m src.main --input data/sample_input.csv --config config.yaml --excel library_report.xlsx
 ```
 
 The program reads the CSV file, identifies borrowed and overdue books, displays a formatted terminal table and generates an Excel report.
 
 ## 3. Example output
 
-Example format (illustrative):
+The following is based on a successful run with the sample input:
 
 ```text
 Library Book Return Tracker
 
-Borrowed and Overdue Books
+Borrowed books: 3
+Overdue books: 2
 
-Book ID   Title                 Status
-B001      Python Basics         Overdue
-B003      Web Development       Borrowed
+Books that need to be returned:
+- Python Basics (Due: 2026-11-20)
+- Open Source Handbook (Due: 2026-11-25)
 
-Excel report saved: library_report.xlsx
+Saved library_report.xlsx
 ```
 
 ## 4. Processing functions
@@ -70,7 +74,7 @@ Excel report saved: library_report.xlsx
 The project uses two main processing functions in `src/process.py`:
 
 1. `filter_records(records)` – identifies books with borrowed status.
-2. `summarize(records)` – identifies borrowed books that have passed their due dates and prepares report information.
+2. `summarize(records)` – counts borrowed books and identifies overdue books.
 
 ## 5. Technologies and open source libraries
 
@@ -79,6 +83,9 @@ The project uses two main processing functions in `src/process.py`:
 | pandas | Reads and processes CSV book records |
 | rich | Displays formatted terminal tables |
 | openpyxl | Supports Excel report generation |
+| PyYAML | Reads configuration files |
+| loguru | Provides application logging |
+| python-dotenv | Loads environment variables |
 
 See `THIRD_PARTY.md` for open-source license information.
 
@@ -94,7 +101,7 @@ See `THIRD_PARTY.md` for open-source license information.
 ```text
 team-b-project/
 ├── data/
-│   └── books.csv
+│   └── sample_input.csv
 ├── docs/
 │   ├── project-plan.md
 │   └── manual-test-table.md
@@ -103,6 +110,7 @@ team-b-project/
 │   ├── io_utils.py
 │   └── process.py
 ├── tests/
+│   └── test_process.py
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
@@ -134,3 +142,4 @@ Check that the program runs:
 python -m src.main
 ```
 
+The current automated test suite has 4 passing tests.
