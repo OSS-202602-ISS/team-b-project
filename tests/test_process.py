@@ -1,38 +1,71 @@
-"""The template's bundled pytest example.
 
-Run every test:      python -m pytest
-Run one file:        python -m pytest tests/test_process.py -v
+"""Tests for the Library Book Return Tracker."""
 
-Right after you clone your team repository, one test passes and two fail.
-This is on purpose: the failing tests are the specification for the two blanks
-in src/process.py. Your first goal: all 3 tests pass.
-"""
+from datetime import date, timedelta
 
 from src.process import filter_records, format_label, summarize
 
+
 SAMPLE = [
-    {"name": "disk", "score": 92},
-    {"name": "memory", "score": 41},
-    {"name": "network", "score": 78},
+    {
+        "book_id": "B001",
+        "title": "Python Basics",
+        "author": "John Smith",
+        "status": "borrowed",
+        "due_date": "2026-11-20",
+    },
+    {
+        "book_id": "B002",
+        "title": "Data Science Guide",
+        "author": "Jane Brown",
+        "status": "available",
+        "due_date": "",
+    },
+    {
+        "book_id": "B003",
+        "title": "Learning Git",
+        "author": "David Lee",
+        "status": "borrowed",
+        "due_date": "2026-12-10",
+    },
 ]
 
 
 def test_format_label():
-    """This one already passes - it shows what a passing test looks like."""
-    assert format_label("  disk usage ") == "Disk Usage"
+    """Check that labels are formatted correctly."""
+    assert format_label("  python basics ") == "Python Basics"
 
 
-def test_filter_records_keeps_only_high_scores():
-    """Blank 1: keep the records whose score is >= min_score."""
-    kept = filter_records(SAMPLE, 70)
-    assert [record["name"] for record in kept] == ["disk", "network"]
+def test_filter_records_keeps_only_borrowed_books():
+    """Check that only borrowed books are selected."""
+    kept = filter_records(SAMPLE)
+
+    assert [book["book_id"] for book in kept] == ["B001", "B003"]
     assert len(SAMPLE) == 3, "filter_records must not modify the original list"
 
 
-def test_summarize_describes_the_records():
-    """Blank 2: count, highest and average of the records you kept."""
-    summary = summarize(SAMPLE)
-    assert summary["count"] == 3
-    assert summary["highest"]["name"] == "disk"
-    assert summary["average"] == 70.3
-    assert summarize([]) == {"count": 0, "highest": None, "average": 0.0}
+def test_summarize_counts_overdue_books():
+    """Check borrowed book count and overdue book identification."""
+    today = date.today()
+    yesterday = (today - timedelta(days=1)).isoformat()
+    tomorrow = (today + timedelta(days=1)).isoformat()
+
+    books = [
+        {"title": "Overdue Book", "due_date": yesterday},
+        {"title": "Not Overdue Book", "due_date": tomorrow},
+    ]
+
+    summary = summarize(books)
+
+    assert summary["count"] == 2
+    assert summary["overdue_count"] == 1
+    assert summary["overdue"][0]["title"] == "Overdue Book"
+
+
+def test_summarize_empty_list():
+    """Check that an empty list produces zero counts."""
+    assert summarize([]) == {
+        "count": 0,
+        "overdue": [],
+        "overdue_count": 0,
+    }

@@ -1,13 +1,11 @@
 # Execution Results / Manual Test Table
 
-Required deliverable. It answers one question for the grader: **does it run, and
-how do you know?** Fill in one row per case you actually ran, including the ones
-that failed before you fixed them.
+This document records the manual and automated tests performed for the Library Book Return Tracker.
 
 ## How to run
 
 ```bash
-python -m src.main --input <your input file> --config config.yaml
+python -m src.main
 python -m pytest
 ```
 
@@ -15,22 +13,27 @@ python -m pytest
 
 | # | Case | Command / input | Expected | What actually happened | Pass? |
 |---|---|---|---|---|---|
-| 1 | Normal input | `python -m src.main` | Table with the records above the threshold | | ☐ |
-| 2 | Empty input file | `--input data/empty.csv` | Clear message, no crash | | ☐ |
-| 3 | Missing input file | `--input data/nope.csv` | Clear message naming the file | | ☐ |
-| 4 | Threshold keeps nothing | `min_score: 999` in config | Empty table, count 0, no crash | | ☐ |
-| 5 | Excel output | `--excel output/results.xlsx` | File exists and opens in Excel | | ☐ |
-| 6 | \<your own case\> | | | | ☐ |
+| 1 | Normal library input | `python -m src.main` | Read 5 books and display borrowed books | Read 5 books and displayed 3 borrowed books | Yes |
+| 2 | Overdue book detection | `python -m src.main` | Identify books with past due dates | On 2026-12-03, identified Python Basics (2026-11-20) and Open Source Handbook (2026-11-25) as overdue. Learning Git was not overdue. Total overdue books: 2. | Yes |
+| 3 | Available books filtering | `python -m src.main` | Exclude available books from the borrowed-books table | B002 (Data Science Guide) and B005 (Computer Networks) were excluded. Only B001, B003 and B004 were displayed. Total borrowed books: 3. | Yes |
+| 4 | Excel report generation | `python -m src.main` | Create `library_report.xlsx` | Successfully saved `library_report.xlsx` with 3 records | Yes |
+| 5 | Automated tests | `python -m pytest` | All project tests pass | 4 tests passed in 0.04 seconds | Yes |
+| 6 | Empty CSV input | `python -m src.main --input data/empty.csv --excel empty_report.xlsx` | Display zero borrowed and overdue books without crashing and generate an Excel report | Read 0 records, displayed an empty table, reported 0 borrowed books and 0 overdue books, and successfully saved empty_report.xlsx | Yes |
 
 ## Automated tests
 
-```
-paste the last lines of your `python -m pytest` run here, e.g.
-3 passed in 0.03s
-```
+Executed on December 3, 2026.
+
+- Python version: 3.12.10
+- Pytest version: 9.1.1
+- Tests collected: 4
+- Tests passed: 4
+- Tests failed: 0
+- Execution time: 0.04 seconds
 
 ## Known limitations
 
-Being honest here scores better than pretending. One line each.
-
-- \<e.g. only reads UTF-8 CSV files\>
+- The program currently uses the sample library CSV file for demonstration.
+- The input CSV must contain `book_id`, `title`, `author`, `status`, and `due_date` columns.
+- Overdue detection depends on the current system date, so results may change over time.
+- The normal input test results above reflect the five-record dataset tested on December 3, 2026.

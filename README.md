@@ -1,138 +1,172 @@
-# \<PROJECT NAME - fill this in\>
+# Library Book Return Tracker
 
-> One sentence: what does your tool do, and for whom?
-> Example: "Reads a server check list and reports which items need attention."
+> A tool that reads a library book list, identifies borrowed and overdue books, and reports which books need to be returned.
 
-**Team \<letter\>** · \<GitHub usernames\> · Track: **A only** / **A + B** (keep one)
-
-This repository was made for your team from the course template. Everything
-marked `TODO` or `<...>` is yours to replace.
+**Team B** · @monkeypradip23 · @Rima6 · @prismaa07 · @shresthaissu2005-tech · Track: **A only**
 
 ---
 
 ## 1. What this tool does
 
-Every project in this course has the same three parts - **input → one processing step → output**:
+The Library Book Return Tracker helps librarians manage library books by identifying borrowed books and checking which books are overdue.
 
-| Stage | In this template | In your project |
-|---|---|---|
-| Input | `data/sample_input.csv` + `config.yaml` | \<what your tool reads\> |
-| Process | `src/process.py` (two functions) | \<the one thing your tool decides or calculates\> |
-| Output | table in the terminal, optional Excel file | \<what your user gets back\> |
+| Stage | Our project |
+|---|---|
+| Input | `data/sample_input.csv` containing book_id, title, author, status and due_date |
+| Process | Finds borrowed books and identifies books whose due dates have passed |
+| Output | A formatted terminal table and an Excel report named `library_report.xlsx` |
 
-## 2. Run it
+## 2. How to run it
 
-**Windows (lab PC): use a cmd terminal.** PowerShell can block `activate` with a
-red error. In VS Code: **Terminal › New Terminal**. In the terminal panel, click
-the arrow next to **+** and choose **Command Prompt**. The prompt must not start
-with `PS`. Does it start with `PS`? Type `cmd` and press Enter.
+### Requirements
 
-Type these in cmd:
+- Python 3
+- pandas
+- rich
+- openpyxl
+- PyYAML
+- loguru
+- python-dotenv
 
-```bat
+### Installation (Windows)
+
+Open PowerShell in the project folder:
+
+```bash
 python -m venv .venv
 .venv\Scripts\activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+```
+
+### Run the program
+
+```bash
 python -m src.main
 ```
 
-After `.venv\Scripts\activate`, the prompt starts with `(.venv)`. Activate
-`.venv` in every new terminal. A new terminal starts with `.venv` not active.
-
-**macOS / Linux:**
+To specify input and output files:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python -m src.main
+python -m src.main --input data/sample_input.csv --config config.yaml --excel library_report.xlsx
 ```
 
-The same run with every option:
+The program reads the CSV file, identifies borrowed and overdue books, displays a formatted terminal table and generates an Excel report.
+
+### Actual terminal output
+
+The following output was verified on December 3, 2026, using the original five-record sample CSV file.
+
+```text
+                      Library Book Return Tracker
+┏━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Book ID ┃ Title                ┃ Author     ┃ Status   ┃ Due Date   ┃
+┡━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ B001    │ Python Basics        │ John Smith │ borrowed │ 2026-11-20 │
+│ B003    │ Learning Git         │ David Lee  │ borrowed │ 2026-12-10 │
+│ B004    │ Open Source Handbook │ Mary Kim   │ borrowed │ 2026-11-25 │
+└─────────┴──────────────────────┴────────────┴──────────┴────────────┘
+Borrowed books: 3
+Overdue books: 2
+
+Books that need to be returned:
+- Python Basics (Due: 2026-11-20)
+- Open Source Handbook (Due: 2026-11-25)
+
+Saved library_report.xlsx
+```
+
+The program loaded five book records, displayed three borrowed books and identified two overdue books. The Excel report was successfully generated with three records.
+
+Available books are excluded from the output. The results may change depending on the input CSV and the current date.
+
+## 3. Example output
+
+The following is based on a successful run with the sample input:
+
+```text
+Library Book Return Tracker
+
+Borrowed books: 3
+Overdue books: 2
+
+Books that need to be returned:
+- Python Basics (Due: 2026-11-20)
+- Open Source Handbook (Due: 2026-11-25)
+
+Saved library_report.xlsx
+```
+
+## 4. Processing functions
+
+The project uses two main processing functions in `src/process.py`:
+
+1. `filter_records(records)` – identifies books with borrowed status.
+2. `summarize(records)` – counts borrowed books and identifies overdue books.
+
+## 5. Technologies and open source libraries
+
+| Library | Purpose |
+|---|---|
+| pandas | Reads and processes CSV book records |
+| rich | Displays formatted terminal tables |
+| openpyxl | Supports Excel report generation |
+| PyYAML | Reads configuration files |
+| loguru | Provides application logging |
+| python-dotenv | Loads environment variables |
+
+See `THIRD_PARTY.md` for open-source license information.
+
+## 6. Team members
+
+- @monkeypradip23
+- @Rima6
+- @prismaa07
+- @shresthaissu2005-tech
+
+## 7. Repository structure
+
+```text
+team-b-project/
+├── data/
+│   └── sample_input.csv
+├── docs/
+│   ├── project-plan.md
+│   └── manual-test-table.md
+├── src/
+│   ├── main.py
+│   ├── io_utils.py
+│   └── process.py
+├── tests/
+│   └── test_process.py
+├── README.md
+├── LICENSE
+├── requirements.txt
+├── THIRD_PARTY.md
+├── AI_USAGE.md
+└── CONTRIBUTING.md
+```
+
+## 8. Team rules
+
+- Work on feature branches instead of pushing directly to main.
+- Open a pull request for completed work.
+- Get a teammate to review and approve the pull request.
+- Explain every line of submitted code.
+- Record AI assistance in `AI_USAGE.md`.
+- Never commit passwords, API keys or personal information.
+
+## 9. Testing
+
+Run automated tests:
 
 ```bash
-python -m src.main --input data/sample_input.csv --config config.yaml --excel output/results.xlsx
-```
-
-Right after you clone this repository, the run stops with a message. The message says that the blanks
-are not filled in yet. This is expected. See section 3.
-
-To use a secret (an API key, for example), copy `env.example` to a file named
-`.env`, put the real value there, and read it with `python-dotenv`. `.env` is
-git-ignored; never commit it. See the `python-dotenv` recipe card.
-
-## 3. Your two blanks
-
-Open [`src/process.py`](src/process.py). Two functions raise `NotImplementedError`:
-
-1. `filter_records(records, min_score)` - keep the records worth reporting
-2. `summarize(records)` - count, highest, average
-
-The tests in [`tests/test_process.py`](tests/test_process.py) are the
-specification. Run them:
-
-```bat
 python -m pytest
 ```
 
-The first run shows `2 failed, 1 passed`. Your goal: `3 passed`.
+Check that the program runs:
 
-Nothing else in the template has to change for track A. When both functions are
-done, `python -m src.main` prints a table and the summary line.
-
-## 4. Difficulty tracks
-
-- **Track A (required for every team)** - a small tool built with whitelist
-  libraries. Fill the two blanks. Use your own input file and config. Rename
-  things to match your topic. This is a complete project.
-- **Track B (challenge, optional)** - Track A plus one extension of your own
-  tool. For example: a second output format, one more whitelist library that the
-  template does not use (`requests` for an API step), input validation with
-  clear error messages, or a second processing rule with its own tests.
-
-## 5. Repository map
-
-```
-config.yaml            settings your tool reads at start-up
-data/                  sample input (replace with your own)
-src/main.py            the one command that runs the tool
-src/io_utils.py        input/output helpers - already written for you
-src/process.py         >>> your two blanks <<<
-tests/test_process.py  the bundled pytest example
-docs/project-plan.md   required: topic, scope, roles, schedule
-docs/manual-test-table.md  required: what you ran and what happened
-THIRD_PARTY.md         required: the open source you used, and its licenses
-AI_USAGE.md            required if you used AI (you almost certainly did)
-CONTRIBUTING.md        how this team works: branches, commits, reviews
+```bash
+python -m src.main
 ```
 
-## 6. Team rules (from the syllabus)
-
-- **No direct pushes to `main`.** `main` is protected. GitHub rejects a direct
-  push to `main`. Work on a branch `feature/<name>-<task>`. Open a pull request.
-  One teammate approves it. This teammate is not the author of the pull request.
-  (GitHub does not let you approve your own pull request.) Then the author
-  clicks **Merge pull request**. See `CONTRIBUTING.md`.
-- **You must be able to explain every line you submit**, including lines an AI
-  wrote. Log AI use in `AI_USAGE.md`.
-- **No secrets, personal data, or internal school material** in this repository.
-
-## 7. Stuck?
-
-Ask for help in this order: ① ask AI → ② read the recipe card for the library
-and the course FAQ → ③ ask your team → ④ ask the instructor. A recipe card shows
-the install command, a short example and the one common error for each library.
-
-## 8. Submission checklist
-
-- [ ] Working source code, run with a single command
-- [ ] `README.md` updated - what it does, how to run it, with an example
-- [ ] `LICENSE` - team name and year filled in
-- [ ] `requirements.txt` - pinned versions
-- [ ] `THIRD_PARTY.md` - every library you used, with its license
-- [ ] `AI_USAGE.md` - if you used AI
-- [ ] `docs/project-plan.md`
-- [ ] `docs/manual-test-table.md` - execution results
-- [ ] 3+ issues, 3+ team pull requests, 1+ pull request per person
-- [ ] 1+ round of peer review among teammates
-- [ ] `python -m pytest` passes
+The current automated test suite has 4 passing tests.

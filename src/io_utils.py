@@ -40,13 +40,25 @@ def read_records(path: str | Path) -> list[dict]:
     return records
 
 
+
 def render_table(records: list[dict], title: str) -> None:
     """Print the records as a table in the terminal."""
     table = Table(title=title)
-    table.add_column("Name")
-    table.add_column("Score", justify="right")
+    table.add_column("Book ID")
+    table.add_column("Title")
+    table.add_column("Author")
+    table.add_column("Status")
+    table.add_column("Due Date")
+
     for record in records:
-        table.add_row(str(record["name"]), str(record["score"]))
+        table.add_row(
+            str(record["book_id"]),
+            str(record["title"]),
+            str(record["author"]),
+            str(record["status"]),
+            str(record["due_date"]) if pd.notna(record["due_date"]) else ""
+        )
+
     console.print(table)
 
 

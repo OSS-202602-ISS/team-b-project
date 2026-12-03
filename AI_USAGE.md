@@ -1,15 +1,15 @@
 # AI Usage Log
 
-Required if your team used AI - and in this course you are expected to.
-Using AI is allowed and encouraged; **hiding it, or submitting output you cannot
-explain, is not**. Submitting AI output as-is results in a deduction.
-
-Add one row per meaningful use. Keep it honest and short.
+AI tools were used to help understand errors, improve code, and prepare project documentation. All suggestions were reviewed and tested by the team.
 
 | Date | Who | Tool | What you asked for | What you did with the answer |
 |---|---|---|---|---|
-| 2026-MM-DD | \<name\> | \<ChatGPT / Gemini / Copilot / course assistant\> | "Explain this pandas KeyError" | Understood the cause, renamed the column myself |
-| | | | | |
+| 2026-11-26 | @monkeypradip23 | ChatGPT | Asked for help understanding Python errors and implementing the book processing functions. | Reviewed the explanations, updated the code, and tested the program. |
+| 2026-12-03 | @monkeypradip23 | ChatGPT | Asked for help checking the final README, requirements, third-party licenses, tests, and submission documentation. | Reviewed the suggestions, updated project files, and ran the program and automated tests. |
+| 2026-12-03 | @shresthaissu2005-tech | ChatGPT | Help completing manual test cases 2, 3 and 6 | Ran the application, verified filtering and overdue detection, tested empty CSV input, and documented actual results. |
+| 2026-12-03 | @prismaa07 | ChatGPT | Asked for help adding actual terminal output to README Section 2. | Ran the application, verified the terminal output, ran all four automated tests, and updated the README. |
+
+**Note:** Other team members should add their own entries if they used AI tools.
 
 ## The rule you are graded on
 
@@ -23,7 +23,7 @@ If the answer to any of these is "the AI wrote it", that code is not finished ye
 
 ## Good prompts to reuse
 
-- "Explain this error message line by line: \<paste error\>"
-- "I want to \<goal\>. Here is my code: \<paste\>. What is the smallest change
-  that gets me there, and what does that change do?"
-- "Review this function for edge cases I have not handled - do not rewrite it."
+- "Explain this error message line by line."
+- "Explain what this function does."
+- "Review this function for edge cases I have not handled."
+

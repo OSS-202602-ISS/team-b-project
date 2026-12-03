@@ -11,7 +11,7 @@
 
 | | Our project |
 |---|---|
-| **Input** | `books.csv` (book_id, title, author, status, due_date) |
+| **Input** | `data/sample_input.csv` (book_id, title, author, status, due_date) |
 | **Processing step** | Find borrowed books and identify which have passed their due dates |
 | **Output** | A terminal table showing borrowed and overdue books, and `library_report.xlsx` |
 
@@ -21,7 +21,7 @@
 
 | Library | Why we need it | On the whitelist? |
 |---|---|---|
-| pandas | Reads and filters book information from `books.csv` | yes |
+| pandas | Reads and filters book information from `data/sample_input.csv` | yes |
 | rich | Displays book information in a formatted terminal table | yes |
 | openpyxl | Exports the book report to an Excel file | yes |
 
