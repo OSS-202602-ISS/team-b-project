@@ -52,6 +52,33 @@ python -m src.main --input data/sample_input.csv --config config.yaml --excel li
 
 The program reads the CSV file, identifies borrowed and overdue books, displays a formatted terminal table and generates an Excel report.
 
+### Actual terminal output
+
+The following output was verified on December 3, 2026, using the original five-record sample CSV file.
+
+```text
+                      Library Book Return Tracker
+┏━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Book ID ┃ Title                ┃ Author     ┃ Status   ┃ Due Date   ┃
+┡━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ B001    │ Python Basics        │ John Smith │ borrowed │ 2026-11-20 │
+│ B003    │ Learning Git         │ David Lee  │ borrowed │ 2026-12-10 │
+│ B004    │ Open Source Handbook │ Mary Kim   │ borrowed │ 2026-11-25 │
+└─────────┴──────────────────────┴────────────┴──────────┴────────────┘
+Borrowed books: 3
+Overdue books: 2
+
+Books that need to be returned:
+- Python Basics (Due: 2026-11-20)
+- Open Source Handbook (Due: 2026-11-25)
+
+Saved library_report.xlsx
+```
+
+The program loaded five book records, displayed three borrowed books and identified two overdue books. The Excel report was successfully generated with three records.
+
+Available books are excluded from the output. The results may change depending on the input CSV and the current date.
+
 ## 3. Example output
 
 The following is based on a successful run with the sample input:
