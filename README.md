@@ -8,25 +8,13 @@
 
 ## 1. What this tool does
 
-The Library Book Return Tracker helps manage library books by identifying borrowed books and checking which books are overdue.
+The Library Book Return Tracker helps librarians manage library books by identifying borrowed books and checking which books are overdue.
 
-| **Stage** | **Our project** |
+| Stage | Our project |
 |---|---|
 | Input | `data/books.csv` containing book_id, title, author, status and due_date |
 | Process | Finds borrowed books and identifies books whose due dates have passed |
 | Output | A formatted terminal table and an Excel report named `library_report.xlsx` |
-
-### Example input
-
-| book_id | title | author | status | due_date |
-|---|---|---|---|---|
-| B001 | Python Basics | John Smith | borrowed | 2026-11-20 |
-| B002 | Data Science | Jane Lee | available | |
-| B003 | Web Development | Mark Brown | borrowed | 2026-12-10 |
-
-*Example dates are illustrative.*
-
----
 
 ## 2. How to run it
 
@@ -39,7 +27,7 @@ The Library Book Return Tracker helps manage library books by identifying borrow
 
 ### Installation (Windows)
 
-Open Command Prompt in the project folder and run:
+Open Command Prompt in the project folder:
 
 ```bash
 python -m venv .venv
@@ -53,21 +41,17 @@ python -m pip install -r requirements.txt
 python -m src.main
 ```
 
-The program reads the library book CSV file, checks borrowed and overdue books, displays a formatted table in the terminal and generates an Excel report.
-
 To specify input and output files:
 
 ```bash
 python -m src.main --input data/books.csv --config config.yaml --excel library_report.xlsx
 ```
 
----
+The program reads the CSV file, identifies borrowed and overdue books, displays a formatted terminal table and generates an Excel report.
 
 ## 3. Example output
 
-The program displays borrowed and overdue book information in a formatted terminal table.
-
-Example format:
+Example format (illustrative):
 
 ```text
 Library Book Return Tracker
@@ -81,32 +65,31 @@ B003      Web Development       Borrowed
 Excel report saved: library_report.xlsx
 ```
 
-*This is an illustrative example, not a recorded execution result.*
-
----
-
 ## 4. Processing functions
 
 The project uses two main processing functions in `src/process.py`:
 
 1. `filter_records(records)` – identifies books with borrowed status.
-2. `summarize(records)` – identifies borrowed books that have passed their due dates and prepares the report information.
-
----
+2. `summarize(records)` – identifies borrowed books that have passed their due dates and prepares report information.
 
 ## 5. Technologies and open source libraries
 
 | Library | Purpose |
 |---|---|
 | pandas | Reads and processes CSV book records |
-| rich | Displays formatted tables in the terminal |
+| rich | Displays formatted terminal tables |
 | openpyxl | Supports Excel report generation |
 
-See `THIRD_PARTY.md` for the open-source licenses.
+See `THIRD_PARTY.md` for open-source license information.
 
----
+## 6. Team members
 
-## 6. Repository structure
+- @monkeypradip23
+- @Rima6
+- @prismaa07
+- @shresthaissu2005-tech
+
+## 7. Repository structure
 
 ```text
 team-b-project/
@@ -128,29 +111,26 @@ team-b-project/
 └── CONTRIBUTING.md
 ```
 
----
+## 8. Team rules
 
-## 7. Team rules
-
-- Work on feature branches instead of pushing directly to `main`.
+- Work on feature branches instead of pushing directly to main.
 - Open a pull request for completed work.
 - Get a teammate to review and approve the pull request.
-- Explain all submitted code and document AI assistance in `AI_USAGE.md`.
+- Explain every line of submitted code.
+- Record AI assistance in `AI_USAGE.md`.
+- Never commit passwords, API keys or personal information.
 
----
+## 9. Testing
 
-## 8. Submission checklist
+Run automated tests:
 
-- [ ] Working source code
-- [ ] README with instructions and example output
-- [ ] LICENSE completed
-- [ ] Pinned library versions in `requirements.txt`
-- [ ] THIRD_PARTY.md completed
-- [ ] AI_USAGE.md completed
-- [ ] Project plan completed
-- [ ] Manual test table completed
-- [ ] At least 3 issues
-- [ ] At least 3 merged team pull requests
-- [ ] At least 1 merged feature pull request per member
-- [ ] Peer review completed
-- [ ] Automated tests pass with `python -m pytest`
+```bash
+python -m pytest
+```
+
+Check that the program runs:
+
+```bash
+python -m src.main
+```
+
