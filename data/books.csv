@@ -1,8 +1,9 @@
-book_id,title,author,status,due_date
-B001,Python Basics,John Smith,borrowed,2026-11-20
-B002,Data Science Guide,Jane Brown,available,
-B003,Learning Git,David Lee,borrowed,2026-12-10
-B004,Open Source Handbook,Mary Kim,borrowed,2026-11-25
-B005,Computer Networks,Alex Park,available,
-B008,Web Development,James Wilson,available,
-B009,Database Management,Lisa Park,borrowed,2026-12-20
+
+book_id,title,author,status,due_date,name,score
+B001,Python Basics,John Smith,borrowed,2026-11-20,Python Basics,20
+B002,Data Science Guide,Jane Brown,available,,Data Science Guide,0
+B003,Learning Git,David Lee,borrowed,2026-12-10,Learning Git,0
+B004,Open Source Handbook,Mary Kim,borrowed,2026-11-25,Open Source Handbook,15
+B005,Computer Networks,Alex Park,available,,Computer Networks,0
+B008,Web Development,James Wilson,available,,Web Development,0
+B009,Database Management,Lisa Park,borrowed,2026-12-20,Database Management,0
